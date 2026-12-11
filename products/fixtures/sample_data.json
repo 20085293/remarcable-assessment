@@ -1,0 +1,277 @@
+[
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "name": "Power Tools"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "name": "Hand Tools"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 3,
+  "fields": {
+    "name": "Electrical Supplies"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 4,
+  "fields": {
+    "name": "Safety Equipment"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Cordless"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 2,
+  "fields": {
+    "name": "Corded"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 3,
+  "fields": {
+    "name": "Heavy Duty"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 4,
+  "fields": {
+    "name": "Professional"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 5,
+  "fields": {
+    "name": "Portable"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 6,
+  "fields": {
+    "name": "Battery Operated"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 7,
+  "fields": {
+    "name": "Insulated"
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 8,
+  "fields": {
+    "name": "Waterproof"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "name": "DeWalt Cordless Drill",
+    "description": "Professional Cordless, Battery Operated Drill. Excellent Portability.",
+    "category": 1,
+    "tags": [
+      1,
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "name": "Bosch Hammer Drill",
+    "description": "Bosch Hammer Dril, Corded, Heavy Duty, Waterproof, built in light and wrist guard.",
+    "category": 1,
+    "tags": [
+      1,
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "name": "Makita Impact Driver",
+    "description": "Makita Impact Driver Power Tool, its cordless, battery operated and very portable. Heavy duty.",
+    "category": 1,
+    "tags": [
+      1,
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "name": "Milwaukee Angle Grinder",
+    "description": "Milwaukee Angle Grinder heavy duty excellent in dry or wet weather.",
+    "category": 1,
+    "tags": [
+      2,
+      4
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "name": "Claw Hammer",
+    "description": "Claw Hammer, maple handle and galvanised steel head.",
+    "category": 2,
+    "tags": [
+      3
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 6,
+  "fields": {
+    "name": "Insulated Screwdriver",
+    "description": "Insulated Screwdriver",
+    "category": 2,
+    "tags": [
+      4,
+      7
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 7,
+  "fields": {
+    "name": "Adjustable Wrench",
+    "description": "Adjustable Wrench for use on all projects.",
+    "category": 2,
+    "tags": [
+      4
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 8,
+  "fields": {
+    "name": "Tape Measure",
+    "description": "Tape Measure for all your needs",
+    "category": 2,
+    "tags": [
+      8
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 9,
+  "fields": {
+    "name": "Extension Cable",
+    "description": "Electrical Extension Cable",
+    "category": 3,
+    "tags": [
+      3,
+      8
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 10,
+  "fields": {
+    "name": "Circuit Breaker",
+    "description": "Circuit Breaker excellent heavy duty piece.",
+    "category": 3,
+    "tags": [
+      4
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 11,
+  "fields": {
+    "name": "Electrical Pliers",
+    "description": "Electrical Pliers, insulated for working with electrical equipment.",
+    "category": 2,
+    "tags": [
+      7
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 12,
+  "fields": {
+    "name": "Safety Gloves",
+    "description": "Safety Gloves one size fits all.",
+    "category": 4,
+    "tags": [
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 13,
+  "fields": {
+    "name": "Safety Helmet",
+    "description": "Safety Equipment, heavy duty for site work.",
+    "category": 4,
+    "tags": [
+      3
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 14,
+  "fields": {
+    "name": "LED work light",
+    "description": "LED lumen lightbulb",
+    "category": 3,
+    "tags": [
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 15,
+  "fields": {
+    "name": "Safety Glasses",
+    "description": "Safety glasses wraparound your ears safely.",
+    "category": 4,
+    "tags": [
+      4
+    ]
+  }
+}
+]

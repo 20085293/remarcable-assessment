@@ -1,71 +1,175 @@
-# Product Catalogue Application
+# Remarcable | Django Product Catalogue
 
-**Author:** Stephen Nolan  
-**Project:** Remarcable Django Take-Home Assessment
+A product catalogue application developed for the Remarcable engineering take-home assessment.
 
-## Overview
+The implementation focuses on relational data modelling, efficient database querying, maintainable application architecture and a straightforward user experience.
 
-A Django-based product catalogue application designed to support the management, categorisation, tagging, searching and filtering of products.
+## Application Preview
 
-The project aims to demonstrate relational database design, Django ORM implementation, application architecture and maintainable software development practices.
+![Product Catalogue](docs/screenshots/catalogue.png)
 
-## Objectives
+## Features
 
-- Implement a normalised relational database.
-- Establish appropriate relationships between products, categories and tags.
-- Manage catalogue data through the Django administration interface.
-- Support product searches based on descriptions.
-- Implement category and tag filtering.
-- Maintain a modular, readable and maintainable codebase.
-- Provide a reproducible development environment.
+- Product, Category and Tag models with relational integrity
+- Catalogue management through Django Admin
+- Case-insensitive product description search
+- Category filtering and multiple tag selection
+- Combined filtering with duplicate prevention
+- Alphabetical result ordering
+- Persistent search and filter selections
+- Responsive HTML and CSS interface
+- Reproducible sample catalogue data
 
 ## Technology Stack
 
-| Technology | Version / Purpose |
+| Component | Technology |
 |---|---|
-| Python | 3.13.17 |
-| Django | 5.2.20 |
-| SQLite | Relational database |
-| HTML / CSS | User interface |
-| Git | Version control |
-| GitHub | Repository hosting |
-| Visual Studio Code | Development environment |
+| Backend | Python / Django |
+| Database | SQLite |
+| Data access | Django ORM |
+| Presentation | HTML5, CSS3 and Django Template Language |
+| Version control | Git and GitHub |
 
-## Development Environment
+## Getting Started
 
-Create a virtual environment:
+### Clone the repository
 
-```powershell
+```bash
+git clone https://github.com/20085293/remarcable-assessment.git
+cd remarcable-assessment
+```
+
+### Create a virtual environment
+
+```bash
 python -m venv .venv
 ```
 
-Activate the environment on Windows:
+Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install project dependencies:
+macOS/Linux:
 
-```powershell
+```bash
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-## Documentation
+### Initialise the database
 
-- [Development Log](docs/development-log.md)
-- [Database Design](docs/database-design.md)
+```bash
+python manage.py migrate
+```
 
-## Project Status
+### Load the sample catalogue
 
-Development environment configured. Requirements analysis, conceptual database design and initial architectural planning completed.
+```bash
+python manage.py loaddata sample_data
+```
 
-Application implementation is pending.
+The sample catalogue was originally populated through Django Admin and subsequently exported as a JSON fixture to make the application reproducible.
 
-## AI Assistance
+### Run the application
 
-AI assistance has been used as a learning and technical discussion resource, supporting framework familiarisation, troubleshooting, documentation and the evaluation of architectural alternatives.
+```bash
+python manage.py runserver
+```
 
-Technical decisions are discussed and evaluated throughout development, with implementation and validation remaining the responsibility of the author.
+Product catalogue:
 
-This section will be updated as development progresses.
+http://127.0.0.1:8000/product-list/
+
+### Administration
+
+Create a local administrator account:
+
+```bash
+python manage.py createsuperuser
+```
+
+Access the administration interface at:
+
+http://127.0.0.1:8000/admin/
+
+## Architecture
+
+The application separates data modelling, request handling, URL routing and presentation into their respective Django components.
+
+- `models.py` defines entities and relational constraints.
+- `admin.py` registers models for catalogue management.
+- `views.py` handles request parameters and database filtering.
+- `urls.py` connects HTTP requests to application functionality.
+- HTML templates and static CSS provide the presentation layer.
+
+## Database Design
+
+The application uses three primary entities:
+
+- Category: A classification shared by multiple products.
+- Product: A catalogue item containing a name, description and mandatory category.
+- Tag: An optional supplementary classification associated with multiple products.
+
+Django manages the intermediate junction table for the many-to-many relationship between products and tags.
+
+### Key Design Decisions
+
+- Category and tag names are unique to prevent redundant classifications.
+- Product names are not unique, accommodating variations of similarly named products.
+- Categories referenced by products are protected from deletion through the ORM.
+- Tags remain optional.
+- A flat category structure was selected to avoid unnecessary complexity.
+
+## Search and Filtering
+
+The application accepts optional description, category and tag parameters through HTTP GET requests.
+
+Different filter types are combined using AND logic. Multiple selected tags are combined using OR logic.
+
+QuerySets are constructed dynamically based on the supplied parameters. Duplicate products resulting from many-to-many joins are eliminated using `distinct()`.
+
+HTTP GET was selected because searching is a read-only operation and filtered URLs can be bookmarked or shared.
+
+## Performance Considerations
+
+The application delegates filtering and ordering to the database rather than processing the entire catalogue in Python.
+
+`select_related()` is used to retrieve associated categories, while `prefetch_related()` retrieves associated tags in bulk. This addresses unnecessary repeated database queries when rendering product information.
+
+## Validation
+
+The application was manually tested for individual and combined filters, case-insensitive searching, duplicate prevention, empty results, alphabetical ordering and filter retention.
+
+The Django test runner can be executed using:
+
+```bash
+python manage.py test products --verbosity 2
+```
+
+## Future Considerations
+
+The implementation intentionally remains aligned with the assessment scope.
+
+Potential improvements for a production-scale catalogue include:
+
+- Pagination for larger datasets
+- Full-text search and database-specific indexing
+- Configurable AND/OR tag matching
+- Production-specific configuration and deployment
+
+These were intentionally excluded to maintain a focused and maintainable implementation.
+
+## Development Documentation
+
+Additional architectural decisions and implementation notes are available in the `docs/` directory.
+
+## Author
+
+Stephen Nolan
