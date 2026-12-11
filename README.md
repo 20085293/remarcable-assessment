@@ -180,6 +180,7 @@ To execute the automated test suite:
 
 Tests operate against an isolated database and do not modify the existing catalogue data.
 ```
+
 ### Clean Environment Verification
 
 The application was independently verified from a fresh GitHub clone using a newly created Python virtual environment.
