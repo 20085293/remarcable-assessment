@@ -180,6 +180,15 @@ To execute the automated test suite:
 
 Tests operate against an isolated database and do not modify the existing catalogue data.
 ```
+### Clean Environment Verification
+
+The application was independently verified from a fresh GitHub clone using a newly created Python virtual environment.
+
+Dependencies were installed from requirements.txt, database migrations were applied, and all 27 sample records were successfully restored from the JSON fixture.
+
+All 12 automated tests passed in the fresh environment. Application startup, static asset loading and interactive filtering were also verified through the browser.
+
+This verification confirms that the application can be reproduced without relying on the original development environment or database.
 
 ## Final Validation and Submission
 
@@ -196,6 +205,7 @@ The original catalogue data, populated through Django Admin, was exported as a J
 System checks, migration consistency and static file discovery were also verified successfully.
 
 The implementation remains deliberately focused on the assessment requirements, prioritising correctness, maintainability, efficient database access and reproducibility over unnecessary feature expansion.
+
 
 ## Future Considerations
 
