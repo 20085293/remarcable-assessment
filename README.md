@@ -8,6 +8,10 @@ The implementation focuses on relational data modelling, efficient database quer
 
 ![Product Catalogue](docs/screenshots/catalogue.png)
 
+The sample dataset consists of 15 products, four categories and eight tags, with varied many-to-many relationships to demonstrate individual and combined filtering behaviour.
+
+The dataset was populated through Django Admin and exported as a JSON fixture, enabling reviewers to reproduce the catalogue without requiring access to the original development database.
+
 ## Features
 
 - Product, Category and Tag models with relational integrity
@@ -143,15 +147,55 @@ The application delegates filtering and ordering to the database rather than pro
 
 `select_related()` is used to retrieve associated categories, while `prefetch_related()` retrieves associated tags in bulk. This addresses unnecessary repeated database queries when rendering product information.
 
-## Validation
+## Testing and Validation
 
-The application was manually tested for individual and combined filters, case-insensitive searching, duplicate prevention, empty results, alphabetical ordering and filter retention.
+The application was validated through manual browser testing and 12 automated Django tests using an isolated test database.
 
-The Django test runner can be executed using:
+The automated test suite covers:
 
-```bash
-python manage.py test products --verbosity 2
+- Catalogue accessibility and HTTP response validation
+- Case-insensitive description searching
+- Category and tag filtering
+- Combined and conflicting filter criteria
+- Many-to-many duplicate prevention
+- Empty result handling
+- Alphabetical ordering
+- Optional tag relationships
+- Foreign key deletion protection
+- Search and filter retention
+
+### Validation Results
+
+| Validation | Result |
+|---|---|
+| Automated tests | 12/12 passed |
+| Django system checks | No issues identified |
+| Migration consistency | No outstanding changes |
+| Static file discovery | Passed |
+| Sample data validation | 15 products, 4 categories, 8 tags |
+
+To execute the automated test suite:
+
+`python manage.py test products --verbosity 2`
+
+Tests operate against an isolated database and do not modify the existing catalogue data.
 ```
+
+## Final Validation and Submission
+
+The completed application was validated through manual functional testing and an automated integration test suite.
+
+Automated tests were implemented using Django's TestCase framework and the Arrange, Act, Assert testing pattern.
+
+Shared test data was established through setUpTestData() to minimise repeated setup code and ensure consistent test conditions. Django's isolated test database allows individual tests to execute without affecting the original catalogue.
+
+All 12 automated tests passed successfully.
+
+The original catalogue data, populated through Django Admin, was exported as a JSON fixture containing 15 products, four categories and eight tags.
+
+System checks, migration consistency and static file discovery were also verified successfully.
+
+The implementation remains deliberately focused on the assessment requirements, prioritising correctness, maintainability, efficient database access and reproducibility over unnecessary feature expansion.
 
 ## Future Considerations
 
