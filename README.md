@@ -176,37 +176,23 @@ The automated test suite covers:
 
 To execute the automated test suite:
 
-`python manage.py test products --verbosity 2`
+```bash
+python manage.py test products --verbosity 2
+```
 
 Tests operate against an isolated database and do not modify the existing catalogue data.
-```
 
 ### Clean Environment Verification
 
-The application was independently verified from a fresh GitHub clone using a newly created Python virtual environment.
+The application was verified from a fresh GitHub clone using a newly created Python virtual environment.
 
-Dependencies were installed from requirements.txt, database migrations were applied, and all 27 sample records were successfully restored from the JSON fixture.
+- All dependencies were successfully installed from `requirements.txt`.
+- All database migrations were applied successfully.
+- All 27 sample records were restored from the JSON fixture.
+- All 12 automated tests passed.
+- Application startup, static asset loading and interactive filtering were verified through the browser.
 
-All 12 automated tests passed in the fresh environment. Application startup, static asset loading and interactive filtering were also verified through the browser.
-
-This verification confirms that the application can be reproduced without relying on the original development environment or database.
-
-## Final Validation and Submission
-
-The completed application was validated through manual functional testing and an automated integration test suite.
-
-Automated tests were implemented using Django's TestCase framework and the Arrange, Act, Assert testing pattern.
-
-Shared test data was established through setUpTestData() to minimise repeated setup code and ensure consistent test conditions. Django's isolated test database allows individual tests to execute without affecting the original catalogue.
-
-All 12 automated tests passed successfully.
-
-The original catalogue data, populated through Django Admin, was exported as a JSON fixture containing 15 products, four categories and eight tags.
-
-System checks, migration consistency and static file discovery were also verified successfully.
-
-The implementation remains deliberately focused on the assessment requirements, prioritising correctness, maintainability, efficient database access and reproducibility over unnecessary feature expansion.
-
+This confirms that the application can be reproduced without relying on the original development environment or database.
 
 ## Future Considerations
 
@@ -214,16 +200,16 @@ The implementation intentionally remains aligned with the assessment scope.
 
 Potential improvements for a production-scale catalogue include:
 
-- Pagination for larger datasets
-- Full-text search and database-specific indexing
-- Configurable AND/OR tag matching
-- Production-specific configuration and deployment
+- Pagination for larger datasets.
+- Full-text search and database-specific indexing.
+- Configurable AND/OR tag matching.
+- Production-specific configuration and deployment.
 
 These were intentionally excluded to maintain a focused and maintainable implementation.
 
 ## Development Documentation
 
-Additional architectural decisions and implementation notes are available in the `docs/` directory.
+Additional architectural decisions, database design considerations and implementation notes are available in the [docs directory](docs/).
 
 ## Author
 
