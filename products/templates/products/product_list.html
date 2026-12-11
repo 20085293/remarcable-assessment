@@ -1,0 +1,160 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Product Catalogue</title>
+
+    <link rel="stylesheet"
+          href="{% static 'products/styles.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <h1>Product Catalogue</h1>
+        <p>Search, discover and filter products.</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <form method="get"
+          action="{% url 'product_list' %}"
+          class="filters">
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+                <label for="search">
+                    Search descriptions
+                </label>
+
+                <input type="text"
+                       id="search"
+                       name="search"
+                       value="{{ search }}"
+                       placeholder="Enter a keyword...">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+
+                <select id="category" name="category">
+
+                    <option value="">All categories</option>
+
+                    {% for category in categories %}
+
+                        <option value="{{ category.name }}"
+                            {% if category.name == selected_category %}
+                                selected
+                            {% endif %}>
+
+                            {{ category.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+        </div>
+
+        <fieldset>
+
+            <legend>Tags (match any selected tag)</legend>
+
+            <div class="tag-options">
+
+                {% for tag in available_tags %}
+
+                    <label>
+                        <input type="checkbox"
+                               name="tags"
+                               value="{{ tag.name }}"
+                               {% if tag.name in selected_tags %}
+                                   checked
+                               {% endif %}>
+
+                        {{ tag.name }}
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </fieldset>
+
+        <button type="submit">Search products</button>
+
+        <a class="clear-link"
+           href="{% url 'product_list' %}">
+            Clear filters
+        </a>
+
+    </form>
+
+    <div class="results-header">
+        <h2>Products</h2>
+
+        <span>
+            {{ products|length }}
+            result{{ products|length|pluralize }}
+        </span>
+    </div>
+
+    <section class="product-grid">
+
+        {% for product in products %}
+
+            <article class="product-card">
+
+                <span class="category-label">
+                    {{ product.category.name }}
+                </span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <div class="product-tags">
+
+                    {% for tag in product.tags.all %}
+
+                        <span class="tag">
+                            {{ tag.name }}
+                        </span>
+
+                    {% empty %}
+
+                        <span>No tags</span>
+
+                    {% endfor %}
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>
